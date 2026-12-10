@@ -1,0 +1,43 @@
+# Fallback: regenerate the Xcode project with XcodeGen (`brew install xcodegen && xcodegen`)
+# if Together.xcodeproj ever fails to open.
+name: Together
+options:
+  bundleIdPrefix: com.example
+  deploymentTarget:
+    iOS: "18.0"
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+targets:
+  Together:
+    type: application
+    platform: iOS
+    sources: [Together]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.together
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: Together
+        INFOPLIST_KEY_NSLocationWhenInUseUsageDescription: "Together uses your location to show nearby safe places and warn you about reported unsafe areas. Your location is never shared with other users."
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        TARGETED_DEVICE_FAMILY: "1,2"
+  TogetherTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [TogetherTests]
+    dependencies:
+      - target: Together
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+schemes:
+  Together:
+    build:
+      targets:
+        Together: all
+        TogetherTests: [test]
+    test:
+      targets: [TogetherTests]
